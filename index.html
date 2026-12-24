@@ -21,11 +21,8 @@
       margin-bottom: 0;
     }
 
-    nav {
-      border-top: 1px solid #ccc;
-      border-bottom: 1px solid #ccc;
-      padding: 12px 0;
-      margin: 30px 0;
+    h2 {
+      margin-top: 40px;
     }
 
     a {
@@ -33,105 +30,236 @@
       text-decoration: none;
     }
 
-    a:hover {
+    a:hover, a:focus-visible {
       text-decoration: underline;
     }
 
-    nav a {
-      margin-right: 20px;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      border-top: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+      padding: 12px 0;
+      margin: 30px 0;
     }
 
-    h2 {
-      margin-top: 40px;
+    li {
+      margin-bottom: 20px;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 35px;
+      margin-bottom: 40px;
+    }
+
+    .profile-photo {
+      width: 180px;
+      flex-shrink: 0;
+      margin: 0;
+    }
+
+    .profile-photo img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .profile-photo figcaption {
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+    }
+
+    .profile-photo blockquote {
+      font-style: italic;
+      margin: 12px 0 4px;
+    }
+
+    .profile-photo cite {
+      font-size: 12px;
+    }
+
+    .profile-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-info h1 {
+      margin-top: 0;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        margin: 30px auto;
+      }
+
+      .profile-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .profile-info {
+        width: 100%;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 
 <body>
+  <header class="profile-header">
+    <figure class="profile-photo">
+      <img src="photo.jpg" alt="Chadi Balbal">
+      <figcaption>
+        <blockquote>“Your quote goes here.”</blockquote>
+        <cite>— Author</cite>
+      </figcaption>
+    </figure>
 
-  <h1>Chadi Balbal</h1>
-  <p>PhD Student in Mathematics · Charles University</p>
+    <div class="profile-info">
+      <h1>Chadi Balbal</h1>
+      <p>PhD Student in Mathematics · Charles University</p>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#research">Research</a>
-    <a href="#publications">Talks</a>
-    <a href="#talks">Short CV</a>
-    <a href="#contact">Contact</a>
-  </nav>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#talks">Talks</a>
+        <a href="#conferences">Conferences</a>
+        <a href="#cv">Short CV</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>
-     Hi, I am a PhD student in the number theory research group <a href="https://cuni.cz">UFOCLAN</a> at Charles University, Prague. My supervisor is <a href="https://cuni.cz">Siu Hang Man</a>.  
-My main areas of research are analytic number theory and automorphic forms.
-    </p>
-  </section>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <p>
+        Hi, I am a PhD student in the number theory research group
+        <a href="https://cuni.cz">UFOCLAN</a> at Charles University, Prague.
+        My supervisor is
+        <a href="https://sites.google.com/view/shman">Siu Hang Man</a>.
+        My main areas of research are analytic number theory and automorphic forms.
+      </p>
+    </section>
 
-  <section id="research">
-  <h2>Research</h2>
+    <section id="research">
+      <h2>Research</h2>
+      <ul>
+        <li>
+          <strong>Master 2 Thesis</strong> — University of Bordeaux · 2026
+          <br>
+          <em>Dirichlet L-functions on Vertical Arithmetic Progressions</em>
+          <br>
+          Under the supervision of
+          <a href="https://www-lmpa.univ-littoral.fr/~ldevin/">Lucile Devin</a>
+          <br>
+          <a href="master2-thesis.pdf" target="_blank" rel="noopener noreferrer">
+            Read the article (PDF)
+          </a>
+        </li>
+        <li>
+          <strong>Master 1 Thesis</strong> — Grenoble Alpes University · 2025
+          <br>
+          <em>Formules qui représentent (ou non) la suite des nombres premiers</em>
+          <br>
+          Under the supervision of
+          <a href="https://rivoal.perso.math.cnrs.fr/">Tanguy Rivoal</a>
+        </li>
+      </ul>
+    </section>
 
-  <ul>
-    <li>
-      <strong>Master 2 Thesis</strong> — University of Bordeaux · 2026
-      <br>
-      <em>Dirichlet L-functions on Vertical Arithmetic Progressions</em>
-      <br>
-      Under the supervision of
-      <a href="https://www-lmpa.univ-littoral.fr/~ldevin/">Lucile Devin</a>
-      <br>
-      <a href="master2-thesis.pdf" target="_blank" rel="noopener noreferrer">
-        Read the article (PDF)
-      </a>
-    </li>
+    <section id="talks">
+      <h2>Talks</h2>
+      <ul>
+        <li>
+          <strong>From Hilbert’s Tenth Problem to a “Formula?” That Represents Primes</strong>
+          <br>
+          <a href="">Number Theory Seminar</a>, Prague.
+        </li>
+      </ul>
+    </section>
 
-    <li>
-      <strong>Master 1 Thesis</strong> — Grenoble Alpes University · 2025
-      <br>
-      <em>Formules qui représentent (ou non) la suite des nombres premiers</em>
-      <br>
-      Under the supervision of
-      <a href="https://rivoal.perso.math.cnrs.fr/">Tanguy Rivoal</a>
-    </li>
-  </ul>
-</section>
+    <section id="conferences">
+      <h2>Attended Conferences</h2>
+      <ul>
+        <li>
+          <strong><a href="">Fouvry73 Summer School</a></strong>
+          <br>
+          August 17–28, 2026
+        </li>
+        <li>
+          <strong>Masterclass M1,
+            <a href="">Riemannian Geometry &amp; Partial Differential Equations</a>
+          </strong>
+          <br>
+          January 20–24, 2025
+        </li>
+      </ul>
+    </section>
 
- <section id="talks">
-  <h2>Talks</h2>
+    <section id="cv">
+      <h2>Short CV</h2>
+      <ul>
+        <li>
+          <strong>October 2026 – Present</strong>
+          <br>
+          PhD in Mathematics,
+          <strong>Charles University</strong>, Prague, Czech Republic.
+          <br>
+          Advisor: <a href="https://sites.google.com/view/shman">Siu Hang Man</a>
+        </li>
+        <li>
+          <strong>September 2025 – June 2026</strong>
+          <br>
+          Master 2 AGTN/ALGANT,
+          <strong>University of Bordeaux</strong>, Bordeaux, France.
+        </li>
+        <li>
+          <strong>September 2023 – June 2025</strong>
+          <br>
+          Bachelor and Master 1 in General Mathematics,
+          <strong>University of Grenoble</strong>, Grenoble, France.
+        </li>
+        <li>
+          <strong>September 2020 – August 2023</strong>
+          <br>
+          Engineering Diploma in Applied Mathematics and Mechanics,
+          <strong>ENSEIRB-MATMECA</strong>, Bordeaux, France.
+        </li>
+        <li>
+          <strong>September 2018 – June 2020</strong>
+          <br>
+          Scientific Preparatory Classes,
+          <strong>LYDEX</strong>, Benguerir, Morocco.
+        </li>
+      </ul>
+    </section>
 
-  <ul>
-    <li>
-      <strong>From Hilbert’s Tenth Problem to a “Formula?” That Represents Primes</strong>
-      <br>
-      <a href="">Number Theory Seminar</a>, Prague.
-    </li>
-  </ul>
-</section>
-
-<section id="conferences">
-  <h2>Attended Conferences</h2>
-
-  <ul>
-    <li>
-      <strong><a href="">Fouvry73 Summer School</a></strong>
-      <br>
-      August 17–28, 2026
-    </li>
-
-    <li>
-      <strong>Masterclass M1,
-        <a href="">Riemannian Geometry &amp; Partial Differential Equations</a>
-      </strong>
-      <br>
-      January 20–24, 2025
-    </li>
-  </ul>
-</section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Department of Algebra, Charles University, Prague.</p>
-  </section>
-
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <strong>Office</strong> ·
+        <a href="https://de.mapy.cz/s/dujozarose" target="_blank" rel="noopener noreferrer">
+          Sokolovská 49/83, 186 75 Praha 8
+        </a>
+        <br>
+        <strong>Email</strong> ·
+        <a href="mailto:chadi.balbal@matfyz.cuni.cz">
+          chadi.balbal [at] matfyz.cuni.cz
+        </a>
+      </p>
+    </section>
+  </main>
 </body>
 </html>
